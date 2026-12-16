@@ -1,0 +1,9 @@
+/build/
+/dist/
+/out/
+/target/
+/nbproject/private/
+/users.json
+/courses.json
+.DS_Store
+*.class

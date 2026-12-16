@@ -21,7 +21,7 @@ public class LoginController {
     private AnalyticsEngine analyticsEngine;
 
     public LoginController() {
-        this.dbManager = new JsonDatabaseManager("users.json", "courses.json");
+        this.dbManager = new JsonDatabaseManager();
         this.auth = new AuthService(dbManager);
         this.studentService = new StudentService(dbManager);
         this.instructorService = new InstructorService(dbManager);

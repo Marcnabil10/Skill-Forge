@@ -5,6 +5,7 @@
 package FrontEnd;
 
 import BackEnd.Course;
+import Controller.LoginController;
 import javax.swing.JFrame;
 
 /**
@@ -17,7 +18,7 @@ public class ChartFrame extends javax.swing.JFrame {
     /**
      * Creates new form ChartFrame
      */
-    public ChartFrame(Course currentCourse) {
+    public ChartFrame(Course currentCourse, LoginController controller) {
        // initComponents();
         this.currentCourse = currentCourse;
         setTitle("Analytics for "+currentCourse.getTitle());
@@ -25,7 +26,7 @@ public class ChartFrame extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
        
-         ChartPanel panel = new ChartPanel(currentCourse);
+         ChartPanel panel = new ChartPanel(currentCourse, controller);
             add(panel);
             pack();
         setVisible(true);

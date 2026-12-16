@@ -2,7 +2,6 @@ package BackEnd;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JOptionPane;
 
 public class StudentService {
     private JsonDatabaseManager dbManager;
@@ -20,7 +19,6 @@ public class StudentService {
     }
     
     public boolean enrollInCourse(Student student, Course course) {
-       JOptionPane.showMessageDialog(null, "Enrolling student " + student.getUsername() + " in course " + course.getTitle());
         
         if (!isStudentEnrolled(student, course.getCourseId())) {
             student.addEnrolledCourse(course);
@@ -31,17 +29,14 @@ public class StudentService {
             boolean courseSaved = dbManager.update(course);
             
             if (studentSaved && courseSaved) {
-                JOptionPane.showMessageDialog(null, "Successfully enrolled student in course");
                 return true;
             } else {
-                JOptionPane.showMessageDialog(null, "Failed to save enrollment in database");
                
                 student.getEnrolledCourses().remove(course);
                 course.getStudents().remove(student.getUserId());
                 return false;
             }
         } else {
-            JOptionPane.showMessageDialog(null, "You are already enrolled in this course");
             return false;
         }
     }
@@ -112,13 +107,11 @@ public class StudentService {
         double totalLessons = course.getLessons().size();
         double doneLessons = getCompletedLessons(student, course).size();
         
-        JOptionPane.showMessageDialog(null, "Progress calculation - Total: " + totalLessons + ", Done: " + doneLessons);
         
         if (totalLessons == 0) {
             return 0.0;
         } else {
             double progress = (doneLessons / totalLessons) * 100;
-            JOptionPane.showMessageDialog(null, "Progress: " + progress + "%");
             return progress;
         }
     }

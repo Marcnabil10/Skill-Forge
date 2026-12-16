@@ -1,0 +1,44 @@
+[
+  {
+    "courseId": "demo-course-concurrency",
+    "title": "Concurrent Programming Basics",
+    "description": "Explore threads, shared state, and synchronization.",
+    "instructor": "demo_instructor",
+    "status": "APPROVED",
+    "students": [],
+    "lessons": [
+      {
+        "lessonId": "demo-lesson-threads",
+        "title": "Threads and shared state",
+        "content": "Threads in the same process share memory. Coordinate access when multiple threads update the same data.",
+        "quiz": {
+          "title": "Threads quick check",
+          "attempts": 3,
+          "questions": [
+            {
+              "questionText": "What do threads in the same process share?",
+              "options": [
+                "Process memory",
+                "Separate processes",
+                "Different executables",
+                "Separate address spaces"
+              ],
+              "correctAnswerIndex": 0
+            }
+          ],
+          "studentAttempts": {},
+          "studentScores": {}
+        }
+      }
+    ]
+  },
+  {
+    "courseId": "demo-course-testing",
+    "title": "Testing Java Applications",
+    "description": "A draft course submitted for review.",
+    "instructor": "demo_instructor",
+    "status": "PENDING",
+    "students": [],
+    "lessons": []
+  }
+]

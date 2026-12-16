@@ -1,0 +1,27 @@
+[
+  {
+    "userId": "00000000-0000-0000-0000-000000000001",
+    "username": "demo_student",
+    "email": "student@example.com",
+    "passwordHash": "DYTetltJjI4udrPV5y+ugqlIsfpkorPYkVJZ9j18fmI=",
+    "role": "student"
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000002",
+    "username": "demo_instructor",
+    "email": "instructor@example.com",
+    "passwordHash": "DYTetltJjI4udrPV5y+ugqlIsfpkorPYkVJZ9j18fmI=",
+    "role": "instructor",
+    "createdCourses": [
+      "demo-course-concurrency",
+      "demo-course-testing"
+    ]
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000003",
+    "username": "demo_admin",
+    "email": "admin@example.com",
+    "passwordHash": "DYTetltJjI4udrPV5y+ugqlIsfpkorPYkVJZ9j18fmI=",
+    "role": "admin"
+  }
+]

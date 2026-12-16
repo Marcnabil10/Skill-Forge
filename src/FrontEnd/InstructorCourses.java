@@ -143,7 +143,7 @@ public class InstructorCourses extends javax.swing.JFrame {
     String courseId = CoursesTable.getValueAt(row, 1).toString();
     Course selected = controller.getCourseById(courseId);
 
-    ChartFrame chart = new ChartFrame(selected);
+    ChartFrame chart = new ChartFrame(selected, controller);
     chart.setVisible(true);
     
     }//GEN-LAST:event_ViewAnalyticsActionPerformed

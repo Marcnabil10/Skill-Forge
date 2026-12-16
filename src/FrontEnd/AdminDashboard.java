@@ -26,7 +26,7 @@ public class AdminDashboard extends javax.swing.JFrame {
    public AdminDashboard(Admin admin , LoginController controller) {
         initComponents();
         this.controller = controller;
-        this.db = new JsonDatabaseManager("users.json", "courses.json");
+        this.db = new JsonDatabaseManager();
         this.homePanel = this.getContentPane();
         this.pnlPending = new Pending(this.controller, this);
         this.pnlApproved = new Approved(this.controller, this);

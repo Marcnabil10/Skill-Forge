@@ -1,6 +1,7 @@
 package BackEnd;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -17,24 +18,39 @@ public class JsonDatabaseManager implements DataBase {
     private List<User> usersCache;
     private List<Course> coursesCache;
 
+    public JsonDatabaseManager() {
+        this("users.json", "courses.json", true);
+    }
+
     public JsonDatabaseManager(String usersFile, String coursesFile) {
+        this(usersFile, coursesFile, false);
+    }
+
+    private JsonDatabaseManager(String usersFile, String coursesFile, boolean useDemoData) {
         this.userPath = Paths.get(usersFile);
         this.coursesPath = Paths.get(coursesFile);
 
-        ensureFileExists(userPath, "[]");
-        ensureFileExists(coursesPath, "[]");
+        ensureFileExists(userPath, useDemoData);
+        ensureFileExists(coursesPath, useDemoData);
 
         this.usersCache = loadUsers();
         this.coursesCache = loadCourses();
     }
 
-    private void ensureFileExists(Path p, String defaultContent) {
+    private void ensureFileExists(Path p, boolean useDemoData) {
         try {
             if (!Files.exists(p)) {
                 if (p.getParent() != null && !Files.exists(p.getParent())) {
                     Files.createDirectories(p.getParent());
                 }
-                Files.write(p, defaultContent.getBytes(), StandardOpenOption.CREATE);
+                String resource = "/demo/" + p.getFileName();
+                try (InputStream demoData = useDemoData ? getClass().getResourceAsStream(resource) : null) {
+                    if (demoData == null) {
+                        Files.writeString(p, "[]", StandardOpenOption.CREATE_NEW);
+                    } else {
+                        Files.copy(demoData, p);
+                    }
+                }
             }
         } catch (IOException e) {
             throw new RuntimeException("Failed to create database file " + p, e);
